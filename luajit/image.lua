@@ -927,7 +927,11 @@ end
 
 function Image:getZealousCropRect()
 	-- TODO also support indexed images with alpha palettes
-	assert.eq(self.channels, 4, "zealous crop only works with alpha channels")
+	if self.channels == 1 then
+		assert(self.palette, "zealous crop on 1-channel image only works with palette")
+	else
+		assert.eq(self.channels, 4, "zealous crop only works with alpha channel")
+	end
 
 	-- find the first and last cols and rows with content
 	local results = {}
@@ -939,10 +943,13 @@ function Image:getZealousCropRect()
 		for i=istart,iend,istep do
 			local found
 			for j=0,self.height-1 do
-				if self.buffer[3 + 4 * (i + self.width * j)] ~= 0 then
-					found = true
-					break
+				if self.channels == 1 then
+					local color = self.palette[1+self.buffer[i + self.width * j]]
+					found = not color or not color[4] or color[4] ~= 0
+				else
+					found = self.buffer[3 + 4 * (i + self.width * j)] ~= 0
 				end
+				if found then break end
 			end
 			if found then
 				results[ifield] = i
@@ -960,10 +967,13 @@ function Image:getZealousCropRect()
 		for j=jstart,jend,jstep do
 			local found
 			for i=0,self.width-1 do
-				if self.buffer[3 + 4 * (i + self.width * j)] ~= 0 then
-					found = true
-					break
+				if self.channels == 1 then
+					local color = self.palette[1+self.buffer[i + self.width * j]]
+					found = not color or not color[4] or color[4] ~= 0
+				else
+					found = self.buffer[3 + 4 * (i + self.width * j)] ~= 0
 				end
+				if found then break end
 			end
 			if found then
 				results[jfield] = j
