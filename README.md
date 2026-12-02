@@ -1,4 +1,4 @@
-[![Donate via Stripe](https://img.shields.io/badge/Donate-Stripe-green.svg)](https://buy.stripe.com/00gbJZ0OdcNs9zi288)<br>
+[![BuyMeACoffee](https://img.shields.io/badge/BuyMeA-Coffee-tan.svg)](https://buymeacoffee.com/thenumbernine)<br>
 
 ### LuaJIT Image Library
 
@@ -8,9 +8,9 @@ Options are `sdl_image`, `luaimg` (my image library), and `luajit` (pure LuaJIT)
 
 ### Dependencies:
 
-- LuaJIT 
+- LuaJIT
 - https://github.com/thenumbernine/lua-ext
 - https://github.com/thenumbernine/lua-ffi-bindings
 - https://github.com/thenumbernine/solver-lua (optional)
-- https://github.com/malkia/ufo and/or https://github.com/thenumbernine/lua-ffi-bindings for the PNG, JPEG, and TIFF headers ported to LuaJIT 
+- https://github.com/malkia/ufo and/or https://github.com/thenumbernine/lua-ffi-bindings for the PNG, JPEG, and TIFF headers ported to LuaJIT
 - https://github.com/thenumbernine/Image if you are going to use the 'luaimg' option.
