@@ -42,8 +42,8 @@ function GIFLoader:load(filename, imageIndex)
 	local --[[ColorMapObject const * const]] colorMap = desc.ColorMap ~= nil and desc.ColorMap or commonMap
 
 	local bitsPerPixel = colorMap.BitsPerPixel
-	assert.eq(bit.band(bitsPerPixel, 7), 0)
-	local bytesPerPixel = bit.rshift(bitsPerPixel, 3)
+	assert.eq(bitsPerPixel & 7, 0)
+	local bytesPerPixel = bitsPerPixel >> 3
 
 	local palette = range(0,colorMap.ColorCount-1):mapi(function(i)
 		local c = colorMap.Colors[i]
@@ -117,7 +117,7 @@ function GIFLoader:save(...)
 
 	local palette = assert.index(indexedMasterImg, 'palette')
 	local bitsPerPixel = 8
-	assert.le(#palette, bit.lshift(1, bitsPerPixel), "I've hard-coded the bpp at 8, and your palette uses more than 8, so you will have to increase the limit and verify that it works properly")
+	assert.le(#palette, 1 << bitsPerPixel, "I've hard-coded the bpp at 8, and your palette uses more than 8, so you will have to increase the limit and verify that it works properly")
 
 	assert.eq(indexedMasterImg:getBufferSize() % numFrames, 0)
 	local indexedImageSize = indexedMasterImg:getBufferSize() / numFrames
@@ -130,10 +130,10 @@ function GIFLoader:save(...)
 	end
 	assert(fp ~= nil, "got no error and no file pointer")
 
-	local numColors = bit.lshift(1, math.floor(math.log(#palette, 2)))
-	assert.le(numColors, bit.lshift(1, bitsPerPixel))
+	local numColors = 1 << math.floor(math.log(#palette, 2))
+	assert.le(numColors, 1 << bitsPerPixel)
 	-- meh, gif is restrictive enough that I don't trust it to work for anything except 8bpp indexed
-	numColors = bit.lshift(1, bitsPerPixel)
+	numColors = 1 << bitsPerPixel
 
 	local gifPal = gif.GifMakeMapObject(numColors , nil)
 	ffi.fill(gifPal[0].Colors, ffi.sizeof'GifColorType' * numColors)

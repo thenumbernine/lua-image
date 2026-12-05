@@ -48,7 +48,7 @@ function Image:init(w, h, ch, format, generator)
 		-- TODO init data with generator here
 		ffi.gc(self.surfaceRef, sdl.SDL_FreeSurface)
 	else
-		self.surface = sdl.SDL_CreateRGBSurface(sdl.SDL_SWSURFACE, w, h, bit.lshift(ch, 3), 0x000000ff, 0x0000ff00, 0x00ff0000, 0xff000000)
+		self.surface = sdl.SDL_CreateRGBSurface(sdl.SDL_SWSURFACE, w, h, ch << 3, 0x000000ff, 0x0000ff00, 0x00ff0000, 0xff000000)
 	end
 end
 

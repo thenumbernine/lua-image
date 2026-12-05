@@ -249,7 +249,7 @@ local function pngLoadBody(args)
 			local src = ffi.cast(png_bytep, rowPointer[y])
 			local bitOfs = 0
 			for x=0,width-1 do
-				dst[0] = bit.band(bitMask, bit.rshift(src[0], 8 - bitOfs - bitDepth))
+				dst[0] = bitMask & (src[0] >> (8 - bitOfs - bitDepth))
 				dst = dst + 1
 				bitOfs = bitOfs + bitDepth
 				if bitOfs >= 8 then
@@ -683,7 +683,7 @@ function PNGLoader:save(args)
 			info_ptr,
 			width,
 			height,
-			bit.lshift(ffi.sizeof(format), 3),
+			ffi.sizeof(format) << 3,
 			({
 				[1] = palette
 					and png.PNG_COLOR_TYPE_PALETTE

@@ -316,7 +316,7 @@ function wrapper.uncompressLua(srcAndLen)
 	local dstLen = ffi.new'uint64_t[1]'
 	dstLen[0] = 0
 	for i=7,0,-1 do
-		dstLen[0] = bit.bor(bit.lshift(dstLen[0], 8), dstLenP[i])
+		dstLen[0] = (dstLen[0] << 8) | dstLenP[i]
 	end
 	if ffi.sizeof'uLongf' <= 4 and dstLen[0] >= 4294967296 then
 		error("overflow")

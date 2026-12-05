@@ -56,7 +56,7 @@ function TIFFLoader:load(filename)
 	local bitsPerSample = readtag('TIFFTAG_BITSPERSAMPLE', uint16_t)	-- default = 1 ... but seems like it's always there
 	local samplesPerPixel = readtag('TIFFTAG_SAMPLESPERPIXEL', uint16_t)	-- default = 1 ... but seems like it's always there
 	local sampleFormat = readtag('TIFFTAG_SAMPLEFORMAT', uint16_t, tiff.SAMPLEFORMAT_UINT)
-	local pixelSize = bit.rshift(bitsPerSample * samplesPerPixel, 3)
+	local pixelSize = (bitsPerSample * samplesPerPixel) >> 3
 	if pixelSize == 0 then
 		error("unsupported bitsPerSample="..bitsPerSample)--.." sampleFormat="..sampleFormat)
 	end
@@ -141,7 +141,7 @@ function TIFFLoader:save(args)
 	assert.eq(format, ffi.typeof(format), "format is not a ctype")
 
 	local bytesPerSample = ffi.sizeof(format)
-	local bitsPerSample = bit.lshift(bytesPerSample, 3)
+	local bitsPerSample = bytesPerSample << 3
 
 --DEBUG(image.luajit.tiff):print('tiff saving image format', format)
 --DEBUG(image.luajit.tiff):print('bytes/sample', bytesPerSample)
